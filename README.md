@@ -1,3 +1,22 @@
+# 上游项目（Upstream project）
+
+本仓库是上游项目 [webrtc-audio-processing](https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing)
+的下游分支（fork）。上游把 [WebRTC](https://webrtc.googlesource.com/src) 的 AudioProcessing
+模块整理成便于 Linux 发行版打包的形式，**库本身的功能与 API 以上游为准**。
+
+- **上游仓库**：<https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing>
+- **本分支的差异**：新增 iOS 交叉编译支持（`scripts/build-ios.sh`，说明见
+  [docs/ios-cross-compile.md](docs/ios-cross-compile.md)）；其余库代码保持与上游一致，便于持续跟踪上游
+- **问题反馈**：库本身的问题请先到上游确认；本分支只处理 iOS 构建及本分支引入的改动
+- **跟踪上游**：同步方法见 [UPDATING.md](UPDATING.md)；本地可先执行
+  `git remote add upstream https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing.git`
+  再拉取上游提交
+
+> This repository is a downstream fork of the upstream
+> [webrtc-audio-processing](https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing)
+> project. Upstream remains the source of truth for the library code; this fork adds iOS
+> cross-compilation support.
+
 # About
 
 This is meant to be a more Linux packaging friendly copy of the AudioProcessing
