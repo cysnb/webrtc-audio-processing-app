@@ -9,3 +9,7 @@ build/
 depcomp
 install/
 subprojects/*/
+subprojects/.wraplock
+.venv/
+.cache/
+dist/

@@ -31,6 +31,18 @@ ninja -C build install
 # directory
 ```
 
+# iOS cross-compilation
+
+A standalone script builds static libraries and a ready-to-use XCFramework for
+iOS devices and simulators (arm64 + x86_64):
+
+```sh
+./scripts/build-ios.sh
+```
+
+See [docs/ios-cross-compile.md](docs/ios-cross-compile.md) (Chinese) for
+requirements, options, integration and limitations.
+
 # Feedback
 
 Patches, suggestions welcome. You can file an issue on our Gitlab
