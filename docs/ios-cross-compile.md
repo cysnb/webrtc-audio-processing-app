@@ -74,7 +74,7 @@ IOS_MIN_VERSION=15.0 JOBS=6 ./scripts/build-ios.sh
 
    > 若使用 SPM `binaryTarget`，Xcode 会自动处理头文件搜索路径。
 
-3. C++ 代码中按上游布局 include：
+3. 代码中按上游布局 include：C++ 工程使用
 
    ```cpp
    #include <modules/audio_processing/include/audio_processing.h>
@@ -83,8 +83,21 @@ IOS_MIN_VERSION=15.0 JOBS=6 ./scripts/build-ios.sh
        webrtc::AudioProcessingBuilder().Create();
    ```
 
+   C / Objective-C / Swift 工程使用本分支新增的 C API：
+
+   ```objc
+   #include <modules/audio_processing/include/audio_processing_c.h>
+
+   webrtc_apm_config config;
+   webrtc_apm_config_init(&config);
+   webrtc_apm* apm = webrtc_apm_create(&config);
+   ```
+
+   C API 的完整说明见 [c-api.md](c-api.md)。
+
 4. C++ 标准设为 C++17；`Other Linker Flags` 一般无需额外配置
-   （`libc++` 由 clang++ 自动链接）。
+   （`libc++` 由 clang++ 自动链接）。若 target 只有 ObjC/Swift 源码并通过 C API
+   使用本库，链接时可能报 `std::__1::...` 未定义符号，此时需要显式加 `-lc++`。
 
 ### 方式二：直接使用 `.a`
 
@@ -126,6 +139,9 @@ xcrun clang++ -std=c++17 \
   但本机（Intel）未验证运行。模拟器库不能直接在 macOS 上运行。
 - **示例程序**：`run-offline` 在 iOS 下只做编译链接，不参与安装；
   它需要命令行参数，无法在 App 内使用。
+- **C API**：`audio_processing_c.h` 随 `Headers/` 一起安装，链接方式与 C++ API
+  相同；静态库内部为 C++ 实现，纯 ObjC/Swift target 需要 `-lc++`，详见
+  [c-api.md](c-api.md)。
 - **多架构合并**：device 与 simulator 是不同 platform，不能 lipo 到一起，
   必须用 xcframework 区分。
 - **生成物**：`build/cross/*.ini` 是脚本临时生成的，修改它不会生效；

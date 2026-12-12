@@ -113,6 +113,7 @@ webrtc_audio_processing_sources = [
   'high_pass_filter.cc',
   'include/aec_dump.cc',
   'include/audio_frame_proxies.cc',
+  'include/audio_processing_c.cc',
   'logging/apm_data_dumper.cc',
   'ns/fast_math.cc',
   'ns/histograms.cc',
@@ -147,6 +148,7 @@ webrtc_audio_processing_sources = [
 
 webrtc_audio_processing_include_headers = [
   'include/audio_processing.h',
+  'include/audio_processing_c.h',
   'include/audio_processing_statistics.h',
 ]
 
