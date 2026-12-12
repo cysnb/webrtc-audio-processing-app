@@ -281,6 +281,26 @@ if (webrtc_apm_get_statistics(apm, 0 /* has_remote_tracks */, &stats) ==
 先清零，只有实际可用的字段才把对应 `has_*` 置 1。字段含义与 C++
 `AudioProcessingStats` 一致。
 
+当前基线（WebRTC M131）下各字段的实际可用性：
+
+| 字段 | 可用性 | 条件 / 说明 |
+| --- | --- | --- |
+| `echo_return_loss` | 可能非零 | 启用 `echo_canceller` 且非 `mobile_mode`，并输入 render 参考 |
+| `echo_return_loss_enhancement` | 可能非零 | 同上 |
+| `delay_ms` | 可能非零 | 同上 |
+| `voice_detected` | 恒为 0 | 上游已移除内置 VAD，不再上报该统计 |
+| `divergent_filter_fraction` | 恒为 0 | 底层已无赋值来源 |
+| `delay_median_ms` | 恒为 0 | 底层已无赋值来源 |
+| `delay_standard_deviation_ms` | 恒为 0 | 底层已无赋值来源 |
+| `residual_echo_likelihood` | 恒为 0 | C API 未注入 `EchoDetector` |
+| `residual_echo_likelihood_recent_max` | 恒为 0 | 同上 |
+
+`has_remote_tracks` 目前不影响返回内容（C++ 侧直接忽略该参数）。
+
+> RMS / SNR / 语音活动检测不在 APM 的 C API 能力范围内：APM 内部虽有电平与
+> VAD 相关实现（如 `RmsLevel`、AGC1 的 `Agc`），但没有公开出口。需要这些指标
+> 时，请从 `process_stream` 的输入或输出 PCM 自行计算。
+
 ## 9. 采样率与帧长
 
 | 接口 | 采样率 | 说明 |

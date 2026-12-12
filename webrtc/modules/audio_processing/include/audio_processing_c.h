@@ -145,6 +145,18 @@ typedef struct webrtc_apm_config {
 } webrtc_apm_config;
 
 // 统计信息。C++ 侧的可选字段用对应的 has_ 标志表示是否存在；不存在的字段值为 0。
+//
+// 当前基线（WebRTC M131）上只有 AEC3 相关的三个字段可能非零，其余字段恒为 0，
+// 不要依赖：
+//   - echo_return_loss / echo_return_loss_enhancement / delay_ms：
+//     需要启用 echo_canceller（非 mobile_mode）并输入 render 参考信号；
+//   - voice_detected：上游已移除内置 VAD，且不再上报该统计；
+//   - divergent_filter_fraction / delay_median_ms /
+//     delay_standard_deviation_ms：底层已无赋值来源；
+//   - residual_echo_likelihood / residual_echo_likelihood_recent_max：
+//     需要注入 EchoDetector，本 C API 未注入，因此恒为 0。
+//
+// APM 不提供 RMS/SNR/VAD 结果；这些指标需要调用方从 PCM 自行计算。
 typedef struct webrtc_apm_statistics {
   int has_voice_detected;
   int voice_detected;  // 0/1
